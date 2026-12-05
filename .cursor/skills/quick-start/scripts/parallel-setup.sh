@@ -60,23 +60,23 @@ if command -v composer >/dev/null 2>&1 && php -m 2>/dev/null | grep -qx 'openssl
     (cd apps/api && composer install --no-interaction --no-ansi)
 else
     log "Local PHP/Composer is unavailable or lacks OpenSSL; using the PHP 8.5 container for vendor installation..."
-    docker compose --env-file apps/api/.env --profile development build api
-    docker compose --env-file apps/api/.env --profile development run --rm --entrypoint composer api install --no-interaction --no-ansi
+    docker compose --env-file apps/api/.env --profile development --profile legacy build api
+    docker compose --env-file apps/api/.env --profile development --profile legacy run --rm --entrypoint composer api install --no-interaction --no-ansi
 fi
 
 log "Starting Laravel, Redis, Mailpit, and database services..."
-docker compose --env-file apps/api/.env --profile development up -d --build api redis mailpit
+docker compose --env-file apps/api/.env --profile development --profile legacy up -d --build api redis mailpit
 
 log "Waiting for the API health endpoint..."
 for attempt in {1..30}; do
     if curl.exe -fsS http://localhost:8080/health >/dev/null 2>&1; then
         log "API is ready at http://localhost:8080."
-        docker compose --env-file apps/api/.env --profile development ps
+        docker compose --env-file apps/api/.env --profile development --profile legacy ps
         exit 0
     fi
 
     sleep 2
 done
 
-docker compose --profile development ps
+docker compose --profile development --profile legacy ps
 fail "The API did not become healthy within 60 seconds."
