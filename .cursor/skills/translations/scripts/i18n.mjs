@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const DIR = path.join(ROOT, 'apps', 'codehouse', 'messages');
-const LOCALES = ['en', 'nl'];
+const LOCALES = ['en', 'nl', 'de'];
 
 const file = locale => path.join(DIR, `${locale}.json`);
 const load = () => Object.fromEntries(LOCALES.map(l => [l, JSON.parse(readFileSync(file(l), 'utf8'))]));
@@ -40,7 +40,9 @@ function flatten(obj, prefix = '', out = {}) {
 
 function usage(message) {
   if (message) console.error(message);
-  console.error('Usage: i18n.mjs keys | get <path> | find <text> | missing | set <path> --en <v> --nl <v> | rm <path>');
+  console.error(
+    'Usage: i18n.mjs keys | get <path> | find <text> | missing | set <path> --en <v> --nl <v> --de <v> | rm <path>',
+  );
   process.exit(1);
 }
 

@@ -2,14 +2,14 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import type { Metadata } from 'next';
 
-import { Line } from '@/components/line';
-
 import { env } from '@/env';
 import { getOpenSourceProjectsWithVersions } from '@/lib/github-source-versions';
 
 import { OpenSourceFaqSection } from './(sections)/open-source-faq-section';
 import { OpenSourceHeroSection } from './(sections)/open-source-hero-section';
-import { OpenSourceProjectsSection } from './(sections)/open-source-projects-section';
+import { OpenSourceShelfSection } from './(sections)/open-source-shelf-section';
+
+const OPEN_GRAPH_LOCALES = { en: 'en_US', nl: 'nl_NL', de: 'de_DE' } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: {
         en: '/en/open-source',
         nl: '/nl/open-source',
+        de: '/de/open-source',
       },
     },
     openGraph: {
@@ -34,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Sander's CodeHouse",
       title,
       description,
-      locale: locale === 'nl' ? 'nl_NL' : 'en_US',
+      locale: OPEN_GRAPH_LOCALES[locale],
     },
     twitter: {
       card: 'summary',
@@ -50,11 +51,9 @@ export default async function Page() {
   return (
     <main className="grow">
       <OpenSourceHeroSection />
-      <div className="mb-16">
-        <Line />
-        <OpenSourceProjectsSection projects={projects} />
-        <Line />
-        <OpenSourceFaqSection className="container max-w-(--breakpoint-lg)" />
+      <OpenSourceShelfSection projects={projects} />
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <OpenSourceFaqSection className="pb-20" />
       </div>
     </main>
   );

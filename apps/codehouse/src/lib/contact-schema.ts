@@ -6,7 +6,7 @@ const optionalContactString = z.string().max(255).nullable().optional();
 
 export const contactPayloadSchema = z
   .object({
-    area: z.enum(['personal', 'commercial', 'freelance']),
+    area: z.enum(['personal', 'commercial', 'freelance', 'general']),
     email: z.email().max(255).nullable().optional(),
     phone: optionalContactString,
     message: z.string().min(1).max(10000),

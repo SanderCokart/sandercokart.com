@@ -13,7 +13,7 @@ export function CopyToClipboardTooltip({ children }: { children: string }) {
   return (
     <TooltipProvider>
       <Tooltip open={copied}>
-        <TooltipTrigger className="hover:text-accent transition-colors" onClick={copyToClipboard}>
+        <TooltipTrigger className="transition-colors hover:text-amber-300" onClick={copyToClipboard}>
           {children}
         </TooltipTrigger>
         <TooltipContent>Copied to clipboard!</TooltipContent>

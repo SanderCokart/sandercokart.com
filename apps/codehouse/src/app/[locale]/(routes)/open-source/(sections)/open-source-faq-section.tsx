@@ -1,56 +1,24 @@
 'use client';
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@repo/ui/components/shadcn/accordion';
-import { Card, CardContent, CardHeader, CardTitle } from '@repo/ui/components/shadcn/card';
-import { cn } from '@repo/ui/lib/utils';
-import { CircleQuestionMarkIcon } from 'lucide-react';
+import { useGlossaryRichText } from '@repo/toolbox/glossary/use-glossary-rich-text';
 import { useTranslations } from 'next-intl';
 
-import type { ComponentProps, FC, ReactNode } from 'react';
+import { FaqList } from '@/components/faq-list';
 
-const faqs = [
-  { question: 'faq_license_question', answer: 'faq_license_answer' },
-  { question: 'faq_download_question', answer: 'faq_download_answer' },
-  { question: 'faq_contribute_question', answer: 'faq_contribute_answer' },
-  { question: 'faq_support_question', answer: 'faq_support_answer' },
-] as const;
-
-export const OpenSourceFaqSection: FC<ComponentProps<'section'>> = ({ className, ...props }) => {
-  const t = useTranslations('OpenSourceFaq');
+export function OpenSourceFaqSection({ className }: { className?: string }) {
+  const t = useTranslations('OpenSourceProjects');
+  const richText = useGlossaryRichText({ highlightClassName: 'text-brand dark:text-violet-300' });
 
   return (
-    <section className={cn('container flex scroll-mt-20 flex-col gap-8', className)} id="faq" {...props}>
-      <div className="flex flex-col gap-4">
-        <h2 className="text-center text-3xl font-bold uppercase sm:text-5xl">{t('title')}</h2>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-center text-balance">{t('description')}</p>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <div className="flex items-center gap-2">
-              <CircleQuestionMarkIcon className="stroke-primary dark:stroke-accent" />
-              {t('faq_title')}
-            </div>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Accordion multiple className="w-full">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={faq.question} value={`faq-${index}`}>
-                <AccordionTrigger className="text-left">
-                  <span className="flex-1">{t.rich(faq.question, highlightRichText)}</span>
-                </AccordionTrigger>
-                <AccordionContent>{t.rich(faq.answer, highlightRichText)}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </CardContent>
-      </Card>
-    </section>
+    <FaqList
+      className={className}
+      items={[
+        { question: t.rich('faq_license_question', richText), answer: t('faq_license_answer') },
+        { question: t.rich('faq_download_question', richText), answer: t('faq_download_answer') },
+        { question: t.rich('faq_contribute_question', richText), answer: t('faq_contribute_answer') },
+        { question: t.rich('faq_support_question', richText), answer: t('faq_support_answer') },
+      ]}
+      title={t('faq_title')}
+    />
   );
-};
-
-const highlightRichText = {
-  highlight: (chunks: ReactNode) => <span className="text-accent-ink font-medium">{chunks}</span>,
-};
+}

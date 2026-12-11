@@ -5,23 +5,23 @@ description: "Codehouse translations with next-intl: reading and editing message
 
 # Translations (`apps/codehouse`)
 
-Messages: `apps/codehouse/messages/{en,nl}.json`. Locales: `src/i18n/config.ts` (the root `i18n.config.ts` is unused).
+Messages: `apps/codehouse/messages/{en,nl,de}.json`. Locales: `src/i18n/config.ts` (the root `i18n.config.ts` is unused).
 
 ## Use the script, not the files
 
 The message files are ~45 KB each. Do not read them whole or page through them. Use [`scripts/i18n.mjs`](scripts/i18n.mjs) from the repo root (`node .cursor/skills/translations/scripts/i18n.mjs …`):
 
 - `keys` — namespaces with key counts
-- `get <Namespace[.key]>` — en + nl side by side
+- `get <Namespace[.key]>` — en + nl + de side by side
 - `find <text>` — locate a key by key name or copy
-- `set <Namespace.key> --en "…" --nl "…"` — write both locales at once
+- `set <Namespace.key> --en "…" --nl "…" --de "…"` — write all locales at once
 - `rm <path>` / `missing` — remove a key, or check the locales are in sync
 
 ## Keys
 
 - First level: component name in `PascalCase` (`FreelanceHero`, `Footer`), or a shared namespace (`common`, `form`, `formMessages`, `zod`).
 - Second level: descriptive names; nest deeper with `_` (`section_items_item_1_label`). Never use the copy itself as a key.
-- Every key exists in **all** locales. Add, change and remove in both (`set` / `rm` do this). Use `TODO: <key>` only when a translation is truly unknown.
+- Every key exists in **all** locales. Add, change and remove in all (`set` / `rm` do this). Use `TODO: <key>` only when a translation is truly unknown.
 
 ## Using messages
 

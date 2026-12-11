@@ -1,7 +1,7 @@
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Tailwind, Text } from 'react-email';
 
 export interface ContactFormEmailProps {
-  area: 'personal' | 'commercial' | 'freelance';
+  area: 'personal' | 'commercial' | 'freelance' | 'general';
   name?: string;
   email?: string;
   phone?: string;

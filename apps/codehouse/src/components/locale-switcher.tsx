@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@repo/ui/components/shadcn/dropdown-menu';
-import { GB as GBFlag, NL as NLFlag } from 'country-flag-icons/react/3x2';
+import { DE as DEFlag, GB as GBFlag, NL as NLFlag } from 'country-flag-icons/react/3x2';
 import { CheckIcon, LanguagesIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -16,6 +16,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 const locales = [
   { locale: 'en', name: 'English', Flag: GBFlag },
   { locale: 'nl', name: 'Nederlands', Flag: NLFlag },
+  { locale: 'de', name: 'Deutsch', Flag: DEFlag },
 ] as const;
 
 /**

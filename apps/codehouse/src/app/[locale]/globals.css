@@ -8,19 +8,62 @@
 /* Short screens (iPad landscape, 1280×800 laptops), where a screen-filling section has to tighten up. */
 @custom-variant short (@media (height < 56rem));
 
+@theme inline {
+  --font-display: var(--font-fraunces);
+
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand: var(--color-brand-violet);
+  --color-brand-deep: #4c1d95;
+  --color-amber-brand: #b45309;
+  --color-night: #1e1b26;
+  --color-night-raised: #2a2536;
+  --color-cream: #faf6ef;
+}
+
 /*
- * The topography pattern, one file per theme with its colour baked in: only the active theme's file is downloaded.
- * Keep it a body background. A mask (one file, recoloured in CSS) needs a page-tall layer that makes scrolling lag.
+ * Clean-slate palette. Paper/ink surfaces, deep violet as the only text accent on light surfaces.
+ * Green is never used as a text colour on light surfaces: `--accent-ink` (the shared "accent text"
+ * token consumed across @repo/ui) is deliberately repointed from emerald to the brand violet here,
+ * so every inherited component that reads `text-accent-ink` stops rendering green-on-cream.
  */
+:root {
+  --paper: #faf6ef;
+  --paper-raised: #fffdf8;
+  --ink: #23201c;
+  --ink-soft: #5f594f;
+
+  --background: #faf6ef;
+  --foreground: #23201c;
+  --muted-foreground: #5f594f;
+  --accent-ink: #5b21b6;
+  --header-link-hover: rgb(91 33 182 / 0.09);
+  --border: #e4dcc9;
+}
+
+.dark {
+  --paper: #17141f;
+  --paper-raised: #211c2e;
+  --ink: #f3eee3;
+  --ink-soft: #b8b2a6;
+
+  --background: #17141f;
+  --foreground: #f3eee3;
+  --muted-foreground: #b8b2a6;
+  --accent-ink: #c4b5fd;
+  --border: #37304a;
+}
+
 @layer base {
   body {
-    background-size: 400px;
-    background-image: url('./images/topography-light.svg');
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
-  .dark body {
-    background-size: 800px;
-    background-color: var(--color-black);
-    background-image: url('./images/topography-dark.svg');
+  ::selection {
+    background-color: #5b21b6;
+    color: #faf6ef;
   }
 }

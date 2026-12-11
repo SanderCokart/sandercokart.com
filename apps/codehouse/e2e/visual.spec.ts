@@ -1,6 +1,6 @@
 import { expectPageScreenshot, test } from '@repo/playwright-visual';
 
-const locales = ['en', 'nl'] as const;
+const locales = ['en', 'nl', 'de'] as const;
 const routes = [
   { name: 'home', path: '' },
   { name: 'commercial', path: '/commercial' },

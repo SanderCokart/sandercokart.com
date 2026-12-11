@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@repo/ui/components/shadcn/accordion';
 import { Button } from '@repo/ui/components/shadcn/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/shadcn/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@repo/ui/components/shadcn/field';
 import { Input } from '@repo/ui/components/shadcn/input';
 import { Textarea } from '@repo/ui/components/shadcn/textarea';
@@ -21,7 +20,7 @@ import { FormStatus } from './components/form-status';
 const formId = 'ask-for-a-quote-form';
 const sectionId = 'ask-for-a-quote';
 
-export type QuoteArea = 'personal' | 'commercial' | 'freelance';
+export type QuoteArea = 'personal' | 'commercial' | 'freelance' | 'general';
 
 function isEmailContact(value: string): boolean {
   return value.includes('@');
@@ -36,6 +35,11 @@ type AskForAQuoteProps = ComponentProps<'section'> & {
   area: QuoteArea;
 };
 
+/**
+ * The quote form, logic unchanged from the previous design (same fields, validation and
+ * /api/contact payload). Only the presentation is new: a warm raised panel with a serif
+ * heading, sitting inline on the page so every primary CTA can anchor straight to it.
+ */
 export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props }) => {
   const t = useTranslations('AskForAQuote');
   const tZod = useTranslations('zod');
@@ -131,162 +135,164 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
   });
 
   return (
-    <section {...props} className={cn('relative container max-w-3xl py-12', className)}>
+    <section {...props} className={cn('scroll-mt-24', className)}>
       <FormStatus lastResponse={lastResponse} form={form} />
-      <h2 id={sectionId} className="mb-4 scroll-mt-20 text-center text-3xl font-bold uppercase sm:text-5xl">
+      <h2
+        id={sectionId}
+        className="font-display scroll-mt-24 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {t('title')}
       </h2>
-      <p className="text-muted-foreground mb-8 text-center">{t('description')}</p>
+      <p className="text-ink-soft mt-3 max-w-2xl text-pretty">{t('description')}</p>
 
-      <Card className="border-primary mx-auto">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl">{t('form_title')}</CardTitle>
-          <CardDescription className="text-balance">{t('form_description')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id={formId} noValidate onSubmit={handleSubmit}>
-            <FieldGroup className="flex flex-col gap-8">
-              <Controller
-                name="contact"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={`${formId}-contact`}>{t('questions_contact_label')}</FieldLabel>
-                    <Input
-                      {...field}
-                      id={`${formId}-contact`}
-                      type="text"
-                      autoComplete="on"
-                      aria-invalid={fieldState.invalid}
-                      placeholder={t('questions_contact_placeholder')}
-                    />
-                    {fieldState.invalid ? (
-                      <FieldError errors={[fieldState.error]} />
-                    ) : (
-                      <FieldDescription>{t('questions_contact_description')}</FieldDescription>
+      <div className="bg-paper-raised border-ink/10 dark:border-cream/15 mt-8 rounded-3xl border p-6 shadow-sm sm:p-8">
+        <p className="font-display text-xl font-semibold">{t('form_title')}</p>
+        <p className="text-ink-soft mt-1 text-sm text-pretty">{t('form_description')}</p>
+
+        <form className="mt-6" id={formId} noValidate onSubmit={handleSubmit}>
+          <FieldGroup className="flex flex-col gap-8">
+            <Controller
+              name="contact"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={`${formId}-contact`}>{t('questions_contact_label')}</FieldLabel>
+                  <Input
+                    {...field}
+                    id={`${formId}-contact`}
+                    type="text"
+                    autoComplete="on"
+                    aria-invalid={fieldState.invalid}
+                    placeholder={t('questions_contact_placeholder')}
+                  />
+                  {fieldState.invalid ? (
+                    <FieldError errors={[fieldState.error]} />
+                  ) : (
+                    <FieldDescription>{t('questions_contact_description')}</FieldDescription>
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="message"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={`${formId}-message`}>{t('questions_projectDescription_label')}</FieldLabel>
+                  <Textarea
+                    {...field}
+                    id={`${formId}-message`}
+                    aria-invalid={fieldState.invalid}
+                    placeholder={t('questions_projectDescription_placeholder')}
+                  />
+                  {fieldState.invalid ? (
+                    <FieldError errors={[fieldState.error]} />
+                  ) : (
+                    <FieldDescription>{t('questions_projectDescription_description')}</FieldDescription>
+                  )}
+                </Field>
+              )}
+            />
+
+            <Accordion className="w-full">
+              <AccordionItem value="extras">
+                <AccordionTrigger>{t('extras_trigger')}</AccordionTrigger>
+                <AccordionContent className="flex flex-col gap-8 pt-4">
+                  <Controller
+                    name="name"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor={`${formId}-name`}>{t('questions_name_label')}</FieldLabel>
+                        <Input
+                          {...field}
+                          id={`${formId}-name`}
+                          aria-invalid={fieldState.invalid}
+                          placeholder={t('questions_name_placeholder')}
+                        />
+                        {fieldState.invalid ? (
+                          <FieldError errors={[fieldState.error]} />
+                        ) : (
+                          <FieldDescription>{t('questions_name_description')}</FieldDescription>
+                        )}
+                      </Field>
                     )}
-                  </Field>
-                )}
-              />
+                  />
 
-              <Controller
-                name="message"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={`${formId}-message`}>{t('questions_projectDescription_label')}</FieldLabel>
-                    <Textarea
-                      {...field}
-                      id={`${formId}-message`}
-                      aria-invalid={fieldState.invalid}
-                      placeholder={t('questions_projectDescription_placeholder')}
-                    />
-                    {fieldState.invalid ? (
-                      <FieldError errors={[fieldState.error]} />
-                    ) : (
-                      <FieldDescription>{t('questions_projectDescription_description')}</FieldDescription>
+                  <Controller
+                    name="website"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor={`${formId}-website`}>{t('questions_website_label')}</FieldLabel>
+                        <Input
+                          {...field}
+                          id={`${formId}-website`}
+                          aria-invalid={fieldState.invalid}
+                          placeholder={t('questions_website_placeholder')}
+                        />
+                        {fieldState.invalid ? (
+                          <FieldError errors={[fieldState.error]} />
+                        ) : (
+                          <FieldDescription>{t('questions_website_description')}</FieldDescription>
+                        )}
+                      </Field>
                     )}
-                  </Field>
-                )}
-              />
+                  />
 
-              <Accordion className="w-full">
-                <AccordionItem value="extras">
-                  <AccordionTrigger>{t('extras_trigger')}</AccordionTrigger>
-                  <AccordionContent className="flex flex-col gap-8 pt-4">
-                    <Controller
-                      name="name"
-                      control={form.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor={`${formId}-name`}>{t('questions_name_label')}</FieldLabel>
-                          <Input
-                            {...field}
-                            id={`${formId}-name`}
-                            aria-invalid={fieldState.invalid}
-                            placeholder={t('questions_name_placeholder')}
+                  <div>
+                    <FieldLabel>{t('questions_specifications_label')}</FieldLabel>
+                    <FieldDescription>{t('questions_specifications_description')}</FieldDescription>
+                    <ul className="mt-4 flex flex-col gap-3">
+                      {specsFieldArray.fields.map((item, index) => (
+                        <li key={item.id} className="flex gap-3">
+                          <Controller
+                            name={`specifications.${index}.value`}
+                            control={form.control}
+                            render={({ field, fieldState }) => (
+                              <Field data-invalid={fieldState.invalid} className="flex-1">
+                                <Input
+                                  {...field}
+                                  aria-invalid={fieldState.invalid}
+                                  placeholder={specPlaceholderCycle[index % specPlaceholderCycle.length]}
+                                />
+                                {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                              </Field>
+                            )}
                           />
-                          {fieldState.invalid ? (
-                            <FieldError errors={[fieldState.error]} />
-                          ) : (
-                            <FieldDescription>{t('questions_name_description')}</FieldDescription>
-                          )}
-                        </Field>
-                      )}
-                    />
-
-                    <Controller
-                      name="website"
-                      control={form.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor={`${formId}-website`}>{t('questions_website_label')}</FieldLabel>
-                          <Input
-                            {...field}
-                            id={`${formId}-website`}
-                            aria-invalid={fieldState.invalid}
-                            placeholder={t('questions_website_placeholder')}
-                          />
-                          {fieldState.invalid ? (
-                            <FieldError errors={[fieldState.error]} />
-                          ) : (
-                            <FieldDescription>{t('questions_website_description')}</FieldDescription>
-                          )}
-                        </Field>
-                      )}
-                    />
-
-                    <div>
-                      <FieldLabel>{t('questions_specifications_label')}</FieldLabel>
-                      <FieldDescription>{t('questions_specifications_description')}</FieldDescription>
-                      <ul className="mt-4 flex flex-col gap-3">
-                        {specsFieldArray.fields.map((item, index) => (
-                          <li key={item.id} className="flex gap-3">
-                            <Controller
-                              name={`specifications.${index}.value`}
-                              control={form.control}
-                              render={({ field, fieldState }) => (
-                                <Field data-invalid={fieldState.invalid} className="flex-1">
-                                  <Input
-                                    {...field}
-                                    aria-invalid={fieldState.invalid}
-                                    placeholder={specPlaceholderCycle[index % specPlaceholderCycle.length]}
-                                  />
-                                  {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
-                                </Field>
-                              )}
-                            />
-                            <Button
-                              type="button"
-                              variant="secondary"
-                              onClick={() => specsFieldArray.remove(index)}
-                              className="px-3">
-                              {t('spec_remove_button')}
-                            </Button>
-                          </li>
-                        ))}
-                        <li>
                           <Button
                             type="button"
-                            variant="outline"
-                            onClick={() => specsFieldArray.append({ value: '' })}
-                            className="w-full">
-                            {t('spec_add_button')}
+                            variant="secondary"
+                            onClick={() => specsFieldArray.remove(index)}
+                            className="px-3">
+                            {t('spec_remove_button')}
                           </Button>
                         </li>
-                      </ul>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </FieldGroup>
+                      ))}
+                      <li>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => specsFieldArray.append({ value: '' })}
+                          className="w-full">
+                          {t('spec_add_button')}
+                        </Button>
+                      </li>
+                    </ul>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </FieldGroup>
 
-            <Button type="submit" size="lg" className="mt-6 w-full">
-              {t('submit_button')}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+          <Button
+            type="submit"
+            size="lg"
+            className="bg-brand hover:bg-brand-deep mt-8 w-full text-white sm:w-auto sm:px-10">
+            {t('submit_button')}
+          </Button>
+        </form>
+      </div>
     </section>
   );
 };

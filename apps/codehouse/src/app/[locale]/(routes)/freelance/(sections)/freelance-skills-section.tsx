@@ -1,64 +1,39 @@
-'use client';
+import { getTranslations } from 'next-intl/server';
 
-import { useGlossaryRichText } from '@repo/toolbox/glossary/use-glossary-rich-text';
-import { Card, CardContent, CardHeader, CardTitle } from '@repo/ui/components/shadcn/card';
-import { cn } from '@repo/ui/lib/utils';
-import { BoxesIcon, ClipboardListIcon, DatabaseIcon, LayoutTemplateIcon, RouteIcon, WorkflowIcon } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { Reveal } from '@/components/reveal';
 
-import type { ComponentProps, FC } from 'react';
+/** Skills as a CV index: term on the left, what it means in practice on the right. */
+export async function FreelanceSkillsSection() {
+  const t = await getTranslations('Freelance');
 
-import { MotionDiv } from '@/lib/motion';
-
-const skills = [
-  { key: 'api', icon: RouteIcon },
-  { key: 'database', icon: DatabaseIcon },
-  { key: 'frontend', icon: LayoutTemplateIcon },
-  { key: 'microservices', icon: BoxesIcon },
-  { key: 'devops', icon: WorkflowIcon },
-  { key: 'agile', icon: ClipboardListIcon },
-] as const;
-
-export const FreelanceSkillsSection: FC<ComponentProps<'section'>> = ({ className, ...props }) => {
-  const t = useTranslations('FreelanceSkills');
-  const richText = useGlossaryRichText();
+  const skills = [
+    { title: t('skills_api_title'), description: t('skills_api_description') },
+    { title: t('skills_database_title'), description: t('skills_database_description') },
+    { title: t('skills_frontend_title'), description: t('skills_frontend_description') },
+    { title: t('skills_services_title'), description: t('skills_services_description') },
+    { title: t('skills_devops_title'), description: t('skills_devops_description') },
+    { title: t('skills_agile_title'), description: t('skills_agile_description') },
+  ] as const;
 
   return (
-    <section
-      className={cn('container flex scroll-mt-16 flex-col gap-8 sm:scroll-mt-16', className)}
-      id="skills"
-      {...props}>
-      <div className="flex flex-col gap-4">
-        <h2 className="text-center text-3xl font-bold uppercase sm:text-5xl">{t('title')}</h2>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-center text-balance">
-          {t.rich('description', richText)}
-        </p>
-      </div>
+    <section className="mx-auto max-w-6xl px-6 py-14 sm:px-10">
+      <Reveal>
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          {t('skills_title')}
+        </h2>
+        <p className="text-ink-soft mt-3 max-w-2xl text-pretty">{t('skills_description')}</p>
+      </Reveal>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((skill, index) => {
-          const Icon = skill.icon;
-
-          return (
-            <MotionDiv
-              key={skill.key}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, ease: 'easeOut', delay: index * 0.08 }}>
-              <Card className="border-accent dark:border-primary bg-card/50 h-full border-2">
-                <CardHeader className="flex flex-col gap-4">
-                  <Icon className="text-primary dark:text-accent size-8" aria-hidden />
-                  <CardTitle>{t(`items_${skill.key}_title`)}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground">
-                  {t.rich(`items_${skill.key}_description`, richText)}
-                </CardContent>
-              </Card>
-            </MotionDiv>
-          );
-        })}
-      </div>
+      <dl className="mt-10">
+        {skills.map((skill, index) => (
+          <Reveal delay={Math.min(index * 0.04, 0.2)} key={skill.title}>
+            <div className="border-ink/10 dark:border-cream/15 grid gap-1.5 border-t py-5 last:border-b sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-8">
+              <dt className="font-display text-lg font-semibold">{skill.title}</dt>
+              <dd className="text-ink-soft max-w-prose text-pretty">{skill.description}</dd>
+            </div>
+          </Reveal>
+        ))}
+      </dl>
     </section>
   );
-};
+}

@@ -5,8 +5,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { getLocale } from 'next-intl/server';
 
 import { Suspense } from 'react';
-import { Geist, Geist_Mono } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
 
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
@@ -19,11 +18,6 @@ import { GlobalProviders } from '@/providers/server.global-providers';
 
 import { Footer } from './(components)/footer';
 
-const LetsGoDigital = localFont({
-  src: '../fonts/LetsGoDigital.ttf',
-  variable: '--font-digital',
-});
-
 const fontSans = Geist({
   subsets: ['latin'],
   variable: '--font-sans',
@@ -32,6 +26,13 @@ const fontSans = Geist({
 const fontMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+});
+
+/** Display serif for the wordmark and headlines — warm and slightly old-style, unlike the sans body. */
+const fontDisplay = Fraunces({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-fraunces',
 });
 
 export const metadata: Metadata = {
@@ -45,8 +46,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/en',
     languages: {
-      en: '/en',
-      nl: '/nl',
+      'en': '/en',
+      'nl': '/nl',
+      'de': '/de',
+      'x-default': '/en',
     },
   },
   verification: {
@@ -75,10 +78,9 @@ export const metadata: Metadata = {
 const bodyClassName = cn(
   fontMono.variable,
   fontSans.variable,
-  LetsGoDigital.variable,
+  fontDisplay.variable,
   'font-sans antialiased',
   'flex min-h-dvh flex-col',
-  'mb-14 lg:mb-0', // account for mobile navigation @see <Navigation />
 );
 
 type RootLayoutParams = { children: ReactNode };

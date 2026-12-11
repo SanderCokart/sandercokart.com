@@ -6,15 +6,18 @@ export default function NotFoundPage() {
   const t = useTranslations('NotFoundPage');
 
   return (
-    <main className="flex min-h-[calc(100dvh-(--spacing(11)))] sm:min-h-[calc(100dvh-(--spacing(16)))]">
-      <div className="grid grow place-items-center">
-        <div className="border-primary bg-muted text-muted-foreground flex h-96 w-96 flex-col items-center justify-center rounded border">
-          <h1 className="text-5xl font-bold">404</h1>
-          <p className="text-lg">{t('back-to-front')}</p>
-          <Link className="dark:text-accent mt-4 underline" href="/">
-            {t('message')}
-          </Link>
-        </div>
+    <main className="grid flex-1 place-items-center px-6 py-24">
+      <div className="text-center">
+        <p aria-hidden className="font-display text-brand text-7xl font-semibold sm:text-8xl">
+          404
+        </p>
+        <h1 className="mt-4 text-2xl font-semibold text-balance">{t('message')}</h1>
+        <Link
+          className="bg-brand hover:bg-brand-deep mt-8 inline-block rounded-full px-6 py-3 font-semibold text-white transition-colors"
+          href="/"
+          prefetch>
+          {t('back-to-front')}
+        </Link>
       </div>
     </main>
   );
