@@ -50,7 +50,7 @@ export const ConsumersWhyChooseSection: FC<ComponentProps<'section'>> = ({ class
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-40px' }}>
-        <h2 className="text-center text-3xl font-bold uppercase sm:text-5xl">{t('title')}</h2>
+        <h2 className="font-display text-ink text-center text-3xl font-bold text-balance sm:text-5xl">{t('title')}</h2>
         <p className="text-center text-balance">{t.rich('description', richText)}</p>
       </MotionDiv>
       <div className="grid gap-8 md:grid-cols-2">
@@ -62,7 +62,7 @@ export const ConsumersWhyChooseSection: FC<ComponentProps<'section'>> = ({ class
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.4, ease: 'easeOut', delay: (index % 2) * 0.08 }}>
-            <Card className="border-accent dark:border-primary bg-card/50 h-full border-2">
+            <Card className="bg-card hover:border-sun h-full rounded-3xl border border-border shadow-sm transition-colors">
               <CardHeader>
                 <CardTitle className="md:group-odd:text-right">{t(reason.title)}</CardTitle>
               </CardHeader>

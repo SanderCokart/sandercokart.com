@@ -6,8 +6,6 @@ import { useTranslations } from 'next-intl';
 
 import type { ComponentProps, FC } from 'react';
 
-import { SegmentLogo } from '@/components/segment-logo';
-
 import { heroItem, heroStagger } from '@/lib/hero-reveal';
 import { MotionDiv } from '@/lib/motion';
 
@@ -37,7 +35,7 @@ export const CommercialHeroSection: FC<ComponentProps<'section'>> = ({ className
 
   return (
     <section
-      className={cn('mt-16', 'dark:drop-shadow-[0_0px_10px_hsl(var(--primary))]', className)}
+      className={cn('pt-14 pb-6 sm:pt-20', className)}
       id="hero"
       {...props}>
       <div className="container flex max-w-7xl flex-col gap-10 pb-4">
@@ -46,9 +44,8 @@ export const CommercialHeroSection: FC<ComponentProps<'section'>> = ({ className
           initial="hidden"
           animate="show"
           className="flex flex-col items-center gap-6 text-center">
-          <SegmentLogo glow label="Sander's CodeHouse" className="h-auto w-36 sm:w-40" />
           <MotionDiv variants={heroItem}>
-            <h1 className="mx-auto max-w-4xl text-3xl font-bold text-balance uppercase sm:text-5xl">
+            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
               {t.rich('title', {
                 highlight: chunks => <span className="text-accent-ink">{chunks}</span>,
               })}
@@ -60,7 +57,7 @@ export const CommercialHeroSection: FC<ComponentProps<'section'>> = ({ className
             </p>
           </MotionDiv>
           <MotionDiv variants={heroItem} className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" render={<a href="#ask-for-a-quote" />} nativeButton={false}>
+            <Button size="lg" className="bg-sun text-ink hover:bg-sun-deep hover:text-white font-bold shadow-lg shadow-sun/30" render={<a href="#ask-for-a-quote" />} nativeButton={false}>
               {t('cta_primary')}
             </Button>
             <Button size="lg" variant="outline" render={<a href="#examples" />} nativeButton={false}>

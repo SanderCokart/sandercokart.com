@@ -3,24 +3,88 @@
 @theme {
   /* 4K screens at 150% scaling report ~2560px wide; 2xl alone leaves them looking small. */
   --breakpoint-3xl: 150rem;
+  /* Warm "sun" accent for primary calls to action; amber reads friendly and converts. */
+  --color-sun: oklch(0.78 0.16 75);
+  --color-sun-deep: oklch(0.62 0.15 60);
+  --color-cream: oklch(0.985 0.018 85);
+  --color-ink: oklch(0.24 0.03 290);
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces);
 }
 
 /* Short screens (iPad landscape, 1280×800 laptops), where a screen-filling section has to tighten up. */
 @custom-variant short (@media (height < 56rem));
 
 /*
- * The topography pattern, one file per theme with its colour baked in: only the active theme's file is downloaded.
- * Keep it a body background. A mask (one file, recoloured in CSS) needs a page-tall layer that makes scrolling lag.
+ * Warm redesign palette (CodeHouse "best redesign ever" branch).
+ * Cream paper background, deep plum ink, brand violet primary and a sunny amber CTA.
+ * Applied to .dark as well so the friendly light design stays consistent in every theme.
  */
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+  --card: oklch(1 0.006 85);
+  --card-foreground: var(--color-ink);
+  --popover: oklch(1 0.006 85);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand-violet);
+  --primary-foreground: var(--color-white);
+  --secondary: oklch(0.95 0.03 85);
+  --secondary-foreground: var(--color-ink);
+  --muted: oklch(0.95 0.025 85);
+  --muted-foreground: oklch(0.48 0.02 290);
+  --accent: var(--color-brand-emerald);
+  --accent-foreground: oklch(0.2 0.03 290);
+  --accent-ink: oklch(0.52 0.12 165);
+  --border: oklch(0.9 0.025 85);
+  --input: oklch(0.9 0.025 85);
+  --ring: var(--color-sun);
+  --header: color-mix(in srgb, var(--color-cream) 82%, transparent);
+  --header-foreground: var(--color-ink);
+  --header-accent: var(--color-brand-violet);
+  --header-border: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --header-controls: var(--color-brand-violet);
+  --header-name-hover: var(--color-brand-violet);
+  --header-link-hover: color-mix(in srgb, var(--color-brand-violet) 10%, transparent);
+  --header-shadow: 0 1px 0 var(--header-border), 0 12px 32px -12px rgb(93 14 192 / 0.18);
+}
+
+.dark {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+  --card: oklch(1 0.006 85);
+  --card-foreground: var(--color-ink);
+  --popover: oklch(1 0.006 85);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand-violet);
+  --primary-foreground: var(--color-white);
+  --secondary: oklch(0.95 0.03 85);
+  --secondary-foreground: var(--color-ink);
+  --muted: oklch(0.95 0.025 85);
+  --muted-foreground: oklch(0.48 0.02 290);
+  --accent: var(--color-brand-emerald);
+  --accent-foreground: oklch(0.2 0.03 290);
+  --accent-ink: oklch(0.52 0.12 165);
+  --border: oklch(0.9 0.025 85);
+  --input: oklch(0.9 0.025 85);
+  --ring: var(--color-sun);
+  --header: color-mix(in srgb, var(--color-cream) 82%, transparent);
+  --header-foreground: var(--color-ink);
+  --header-accent: var(--color-brand-violet);
+  --header-border: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --header-controls: var(--color-brand-violet);
+  --header-name-hover: var(--color-brand-violet);
+  --header-link-hover: color-mix(in srgb, var(--color-brand-violet) 10%, transparent);
+  --header-shadow: 0 1px 0 var(--header-border), 0 12px 32px -12px rgb(93 14 192 / 0.18);
+}
+
 @layer base {
   body {
-    background-size: 400px;
-    background-image: url('./images/topography-light.svg');
-  }
-
-  .dark body {
-    background-size: 800px;
-    background-color: var(--color-black);
-    background-image: url('./images/topography-dark.svg');
+    /* Subtle warm dot grid on cream paper — friendly workshop feel, cheap to render. */
+    background-color: var(--color-cream);
+    background-image: radial-gradient(circle, rgb(93 14 192 / 0.07) 1.2px, transparent 1.3px);
+    background-size: 26px 26px;
   }
 }

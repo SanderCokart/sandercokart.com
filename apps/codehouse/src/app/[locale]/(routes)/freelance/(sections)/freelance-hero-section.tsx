@@ -7,8 +7,6 @@ import { useTranslations } from 'next-intl';
 
 import type { ComponentProps, FC } from 'react';
 
-import { SegmentLogo } from '@/components/segment-logo';
-
 import { heroItem, heroStagger } from '@/lib/hero-reveal';
 import { MotionDiv } from '@/lib/motion';
 
@@ -18,15 +16,14 @@ export const FreelanceHeroSection: FC<ComponentProps<'section'>> = ({ className,
 
   return (
     <section
-      className={cn('mt-16', 'dark:drop-shadow-[0_0px_10px_hsl(var(--primary))]', className)}
+      className={cn('pt-14 pb-6 sm:pt-20', className)}
       id="hero"
       {...props}>
       <article className="container flex max-w-5xl flex-col items-center gap-8">
         <MotionDiv className="flex flex-col items-center gap-6" variants={heroStagger} initial="hidden" animate="show">
-          <SegmentLogo glow label="Sander's CodeHouse" className="h-auto w-36 sm:w-40" />
 
           <MotionDiv variants={heroItem}>
-            <h1 className="mx-auto max-w-4xl text-center text-3xl font-bold text-balance uppercase sm:text-5xl">
+            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
               {t.rich('title', richText)}
             </h1>
           </MotionDiv>
@@ -38,7 +35,7 @@ export const FreelanceHeroSection: FC<ComponentProps<'section'>> = ({ className,
           </MotionDiv>
 
           <MotionDiv variants={heroItem} className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" nativeButton={false} render={<a href="#ask-for-a-quote" />}>
+            <Button size="lg" className="bg-sun text-ink hover:bg-sun-deep hover:text-white font-bold shadow-lg shadow-sun/30" nativeButton={false} render={<a href="#ask-for-a-quote" />}>
               {t('cta_primary')}
             </Button>
             <Button variant="outline" size="lg" nativeButton={false} render={<a href="#showcase" />}>

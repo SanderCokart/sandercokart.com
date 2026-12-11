@@ -133,12 +133,12 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
   return (
     <section {...props} className={cn('relative container max-w-3xl py-12', className)}>
       <FormStatus lastResponse={lastResponse} form={form} />
-      <h2 id={sectionId} className="mb-4 scroll-mt-20 text-center text-3xl font-bold uppercase sm:text-5xl">
+      <h2 id={sectionId} className="font-display text-ink mb-4 scroll-mt-32 text-center text-3xl font-bold text-balance sm:text-5xl">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mb-8 text-center">{t('description')}</p>
 
-      <Card className="border-primary mx-auto">
+      <Card className="border-border mx-auto rounded-[2rem] shadow-lg shadow-brand-violet/10">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">{t('form_title')}</CardTitle>
           <CardDescription className="text-balance">{t('form_description')}</CardDescription>

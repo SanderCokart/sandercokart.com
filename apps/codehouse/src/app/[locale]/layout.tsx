@@ -5,7 +5,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { getLocale } from 'next-intl/server';
 
 import { Suspense } from 'react';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { DM_Sans, Fraunces, Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 
 import type { ReactNode } from 'react';
@@ -24,9 +24,15 @@ const LetsGoDigital = localFont({
   variable: '--font-digital',
 });
 
-const fontSans = Geist({
-  subsets: ['latin'],
+const fontSans = DM_Sans({
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-sans',
+});
+
+const fontDisplay = Fraunces({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-fraunces',
+  weight: ['400', '600', '700'],
 });
 
 const fontMono = Geist_Mono({
@@ -37,11 +43,11 @@ const fontMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(env.SITE_URL),
   title: {
-    default: "Sander's CodeHouse",
+    default: "Sander's CodeHouse — websites from your neighbour",
     template: "%s | Sander's CodeHouse",
   },
   description:
-    "Sander's CodeHouse delivers web development services, freelance expertise, and practical digital solutions.",
+    "A neighbourly web studio by Sander. Fast, honest personal and business websites in English & Nederlands — generous portfolio pricing, and you own the code.",
   alternates: {
     canonical: '/en',
     languages: {
@@ -58,13 +64,13 @@ export const metadata: Metadata = {
     siteName: "Sander's CodeHouse",
     title: "Sander's CodeHouse",
     description:
-      "Sander's CodeHouse delivers web development services, freelance expertise, and practical digital solutions.",
+      "A neighbourly web studio by Sander. Fast, honest personal and business websites in English & Nederlands — generous portfolio pricing, and you own the code.",
   },
   twitter: {
     card: 'summary',
     title: "Sander's CodeHouse",
     description:
-      "Sander's CodeHouse delivers web development services, freelance expertise, and practical digital solutions.",
+      "A neighbourly web studio by Sander. Fast, honest personal and business websites in English & Nederlands — generous portfolio pricing, and you own the code.",
   },
   robots: {
     index: true,
@@ -75,10 +81,10 @@ export const metadata: Metadata = {
 const bodyClassName = cn(
   fontMono.variable,
   fontSans.variable,
+  fontDisplay.variable,
   LetsGoDigital.variable,
   'font-sans antialiased',
   'flex min-h-dvh flex-col',
-  'mb-14 lg:mb-0', // account for mobile navigation @see <Navigation />
 );
 
 type RootLayoutParams = { children: ReactNode };
