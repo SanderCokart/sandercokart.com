@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@repo/ui/components/shadcn/accordion';
 import { Button } from '@repo/ui/components/shadcn/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/shadcn/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@repo/ui/components/shadcn/field';
 import { Input } from '@repo/ui/components/shadcn/input';
 import { Textarea } from '@repo/ui/components/shadcn/textarea';
@@ -133,17 +132,14 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
   return (
     <section {...props} className={cn('relative container max-w-3xl py-12', className)}>
       <FormStatus lastResponse={lastResponse} form={form} />
-      <h2 id={sectionId} className="font-display text-ink mb-4 scroll-mt-32 text-center text-3xl font-bold text-balance sm:text-5xl">
+      <h2 id={sectionId} className="font-display text-ink mb-4 scroll-mt-32 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
         {t('title')}
       </h2>
-      <p className="text-muted-foreground mb-8 text-center">{t('description')}</p>
+      <p className="text-muted-foreground mb-8 text-lg leading-relaxed">{t('description')}</p>
 
-      <Card className="border-border mx-auto rounded-[2rem] shadow-lg shadow-brand-violet/10">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl">{t('form_title')}</CardTitle>
-          <CardDescription className="text-balance">{t('form_description')}</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div className="border-t-2 border-ink/80 pt-8">
+        <h3 className="font-display text-ink text-2xl font-bold tracking-tight">{t('form_title')}</h3>
+        <p className="text-muted-foreground mt-2 mb-8 text-balance">{t('form_description')}</p>
           <form id={formId} noValidate onSubmit={handleSubmit}>
             <FieldGroup className="flex flex-col gap-8">
               <Controller
@@ -285,8 +281,7 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
               {t('submit_button')}
             </Button>
           </form>
-        </CardContent>
-      </Card>
+      </div>
     </section>
   );
 };

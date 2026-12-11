@@ -23,7 +23,7 @@ export const FreelanceHeroSection: FC<ComponentProps<'section'>> = ({ className,
         <MotionDiv className="flex flex-col items-center gap-6" variants={heroStagger} initial="hidden" animate="show">
 
           <MotionDiv variants={heroItem}>
-            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
+            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
               {t.rich('title', richText)}
             </h1>
           </MotionDiv>

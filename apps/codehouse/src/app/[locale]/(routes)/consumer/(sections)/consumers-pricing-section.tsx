@@ -3,7 +3,7 @@
 import { cn } from '@repo/ui/lib/utils';
 import { Checkbox } from '@repo/ui/components/shadcn/checkbox';
 import { Label } from '@repo/ui/components/shadcn/label';
-import { ArrowRightIcon, BadgeCheckIcon, CheckIcon } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { ComponentProps, FC, useState } from 'react';
 
@@ -31,22 +31,23 @@ const packageFeatures: Record<PackageId, string[]> = {
 };
 
 /**
- * Redesigned personal pricing: generous portfolio-priced packages on top,
- * with the interactive estimator kept below (same €499 base and feature costs).
+ * Personal pricing (v2): café-style dotted-leader price menu, then the
+ * interactive estimator as plain hairline checkbox rows (same €499 base and
+ * feature costs). No cards.
  */
 export const ConsumersPricingSection: FC<ComponentProps<'section'>> = ({ className, ...props }) => {
   const t = useTranslations('BespokePricingSection');
   const tr = useTranslations('Redesign');
   const locale = useLocale();
 
-  const basePrice = 499; // Base price for a simple website
+  const basePrice = 499;
   const featureCosts: { [key: string]: number } = {
     performant: 100,
     hosting: 50,
     internationalization: 200,
     mobileFriendly: 50,
     uniqueDesign: 300,
-    iterativeDevelopment: 400, // Monthly fee in the copy; kept in the estimator total as before.
+    iterativeDevelopment: 400,
     customizable: 250,
     accessible: 150,
   };
@@ -91,110 +92,86 @@ export const ConsumersPricingSection: FC<ComponentProps<'section'>> = ({ classNa
 
   return (
     <section className={cn('scroll-mt-32', className)} id="pricing" {...props}>
-      <div className="flex flex-col items-center gap-4 text-center">
-        <span className="bg-sun/25 text-sun-deep inline-flex rounded-full px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase">
-          {tr('pricing_eyebrow')}
-        </span>
-        <h2 className="font-display text-ink max-w-3xl text-3xl leading-[1.08] font-bold text-balance sm:text-5xl">
+      <div className="flex flex-col items-start gap-4">
+        <p className="font-mono text-brand-violet text-xs font-bold tracking-[0.2em] uppercase">{tr('pricing_eyebrow')}</p>
+        <h2 className="font-display text-ink max-w-3xl text-4xl leading-[1.04] font-bold tracking-tight text-balance sm:text-5xl">
           {t('title')}
         </h2>
-        <p className="text-muted-foreground max-w-2xl leading-relaxed">{tr('consumer_pricing_heading_note')}</p>
+        <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed">{tr('consumer_pricing_heading_note')}</p>
       </div>
 
-      <ul className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+      <ul className="mt-10">
         {packageIds.map(id => {
           const popular = id === 'standard';
           return (
-            <li key={id} className="h-full">
-              <div
-                className={cn(
-                  'relative flex h-full flex-col rounded-[2rem] p-7 shadow-sm sm:p-8',
-                  popular
-                    ? 'bg-brand-violet text-primary-foreground shadow-xl shadow-brand-violet/30 lg:-my-4 lg:py-12'
-                    : 'bg-card text-card-foreground border border-border',
-                )}>
-                {popular ? (
-                  <span className="bg-sun text-ink absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest whitespace-nowrap uppercase shadow-md">
-                    <BadgeCheckIcon aria-hidden className="size-4" />
-                    {tr('pricing_popular')}
-                  </span>
-                ) : null}
-                <h3 className="font-display text-2xl font-bold">{t(`packages_${id}_title` as 'packages_basic_title')}</h3>
-                <p className={cn('font-display mt-4 text-4xl font-bold', popular ? 'text-sun' : 'text-brand-violet')}>
+            <li key={id} className="border-b border-border py-7 first:border-t">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                <h3 className="font-display text-ink text-2xl font-bold tracking-tight sm:text-3xl">
+                  {t(`packages_${id}_title` as 'packages_basic_title')}
+                  {popular ? (
+                    <span className="text-sun-deep font-accent ml-2 text-3xl italic" aria-label={`(${tr('pricing_popular')})`}>
+                      *
+                    </span>
+                  ) : null}
+                </h3>
+                <span aria-hidden className="border-ink/35 mb-1 min-w-8 flex-1 border-b-2 border-dotted" />
+                <p className={cn('font-display text-xl font-bold whitespace-nowrap sm:text-2xl', popular ? 'text-brand-violet' : 'text-ink')}>
                   {t(`packages_${id}_price` as 'packages_basic_price')}
                 </p>
-                <p className={cn('mt-3 leading-relaxed', popular ? 'text-primary-foreground/85' : 'text-muted-foreground')}>
-                  {t(`packages_${id}_description` as 'packages_basic_description')}
-                </p>
-                <ul className={cn('mt-6 flex flex-col gap-2.5 text-sm font-medium', popular ? 'text-primary-foreground/90' : 'text-ink/85')}>
-                  {packageFeatures[id].map(feature => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <CheckIcon aria-hidden className={cn('mt-0.5 size-4 shrink-0', popular ? 'text-sun' : 'text-brand-emerald')} />
-                      <span>{t(feature as 'packages_basic_title')}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-8">
-                  <Link
-                    href="#ask-for-a-quote"
-                    className={cn(
-                      'group inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-bold transition-colors',
-                      popular
-                        ? 'bg-sun text-ink hover:bg-white'
-                        : 'bg-brand-violet text-primary-foreground hover:bg-sun hover:text-ink',
-                    )}>
-                    {tr('pricing_cta')}
-                    <ArrowRightIcon aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
               </div>
+              <p className="text-muted-foreground mt-2 max-w-2xl leading-relaxed">
+                {t(`packages_${id}_description` as 'packages_basic_description')}
+              </p>
+              <p className="text-ink/75 mt-2.5 max-w-3xl text-sm leading-relaxed font-medium">
+                {packageFeatures[id].map(feature => t(feature as 'packages_basic_title')).join('  ·  ')}
+              </p>
+              {popular ? <p className="text-sun-deep mt-3 text-sm font-bold">* {tr('pricing_popular')}</p> : null}
             </li>
           );
         })}
       </ul>
-      <p className="text-muted-foreground mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed">{tr('pricing_note')}</p>
+      <p className="text-muted-foreground mt-6 max-w-2xl text-sm leading-relaxed">{tr('pricing_note')}</p>
 
-      {/* Interactive pricing estimator */}
-      <div className="bg-card text-card-foreground mt-14 rounded-[2rem] border border-border p-6 shadow-sm sm:p-9">
-        <h3 className="font-display text-ink text-center text-2xl font-bold sm:text-3xl">{t('calculator_title')}</h3>
-        <p className="text-muted-foreground mx-auto mt-3 mb-7 max-w-xl text-center leading-relaxed">{t('calculator_description')}</p>
+      <div className="mt-16">
+        <p className="font-mono text-brand-violet text-xs font-bold tracking-[0.2em] uppercase">{tr('calculator_eyebrow')}</p>
+        <h3 className="font-display text-ink mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{t('calculator_title')}</h3>
+        <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">{t('calculator_description')}</p>
 
-        <div className="mb-7 grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="mt-8 border-t border-border">
           {Object.keys(featureCosts).map(feature => (
-            <div
-              key={feature}
-              className="border-border bg-muted/50 has-checked:border-sun has-checked:bg-sun/10 flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors">
+            <div key={feature} className="border-border flex items-baseline gap-3 border-b py-3.5">
               <Checkbox
                 id={feature}
                 checked={selectedFeatures[feature]}
                 onCheckedChange={(checked: boolean) => handleFeatureChange(feature, checked)}
                 disabled={totalPrice + (featureCosts[feature] || 0) > maxPrice && !selectedFeatures[feature]}
+                className="translate-y-0.5"
               />
-              <Label htmlFor={feature} className="cursor-pointer text-sm font-medium">
-                {t(`calculator_features_${feature}` as 'calculator_features_performant')} ({formatCurrency(featureCosts[feature] || 0)})
+              <Label htmlFor={feature} className="flex flex-1 cursor-baseline items-baseline gap-3 text-base font-medium whitespace-nowrap">
+                <span className="whitespace-normal">{t(`calculator_features_${feature}` as 'calculator_features_performant')}</span>
+                <span aria-hidden className="border-ink/25 hidden min-w-8 flex-1 border-b-2 border-dotted sm:block" />
+                <span className="text-muted-foreground font-mono text-sm whitespace-nowrap">+{formatCurrency(featureCosts[feature] || 0)}</span>
               </Label>
             </div>
           ))}
         </div>
 
-        <p className="font-display text-brand-violet text-center text-3xl font-bold sm:text-4xl">
-          {t('calculator_total', { total: formatCurrency(totalPrice) })}
-        </p>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <p className="font-display text-brand-violet text-3xl font-bold tracking-tight sm:text-4xl">
+            {t('calculator_total', { total: formatCurrency(totalPrice) })}
+          </p>
+          <Link
+            href="#ask-for-a-quote"
+            className="bg-sun text-ink hover:bg-sun-deep group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold shadow-md shadow-sun/30 transition-colors hover:text-white">
+            {t('calculator_contactCta')}
+            <ArrowRightIcon aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
 
         {totalPrice > maxPrice && (
-          <p className="bg-destructive text-destructive-foreground mx-auto mt-4 max-w-xl rounded-2xl p-3 text-center font-medium">
-            {t('calculator_maxPriceReached')}
-          </p>
+          <p className="text-sun-deep mt-4 max-w-xl font-semibold">{t('calculator_maxPriceReached')}</p>
         )}
-
-        <p className="text-muted-foreground mt-4 text-center text-sm">{t('calculator_note', { maxPrice: formatCurrency(maxPrice) })}</p>
-
-        <Link
-          href="#ask-for-a-quote"
-          className="bg-sun text-ink hover:bg-sun-deep mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-bold shadow-lg shadow-sun/30 transition-colors hover:text-white">
-          {t('calculator_contactCta')}
-          <ArrowRightIcon aria-hidden className="size-5" />
-        </Link>
+        <p className="text-muted-foreground mt-4 text-sm">{t('calculator_note', { maxPrice: formatCurrency(maxPrice) })}</p>
       </div>
     </section>
   );

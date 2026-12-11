@@ -23,8 +23,8 @@ export async function Footer() {
         <div className="max-w-sm">
           <div className="flex items-center gap-3">
             <HouseMark className="w-12 shrink-0" />
-            <p className="font-display text-2xl font-bold">
-              Sander&apos;s <span className="text-sun">CodeHouse</span>
+            <p className="font-display text-2xl font-bold tracking-tight">
+              sander&apos;s <span className="text-sun">codehouse</span>
             </p>
           </div>
           <p className="text-primary-foreground/80 mt-4 text-sm leading-relaxed">{t('footer_tagline')}</p>
@@ -79,7 +79,7 @@ function Socials() {
         <Link
           key={label}
           aria-label={label}
-          className="hover:bg-sun hover:text-ink grid size-11 place-items-center rounded-full bg-white/10 text-xl transition-colors"
+          className="text-primary-foreground/80 hover:text-sun text-2xl transition-colors"
           href={href}>
           <Icon aria-hidden />
         </Link>

@@ -1,9 +1,7 @@
 'use client';
 
-import { cn } from '@repo/ui/lib/utils';
-import { ArrowRightIcon, CheckIcon } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { FaHouseUser, FaLaptopCode, FaOsi, FaStore } from 'react-icons/fa';
 
 import type { ServiceId } from '@/lib/nav-links';
 
@@ -14,77 +12,67 @@ import { MotionDiv } from '@/lib/motion';
 import { serviceOfferings } from '../service-offerings';
 import { SectionHeading, highlight } from './section-heading';
 
-const serviceIcons: Record<ServiceId, typeof FaHouseUser> = {
-  consumer: FaHouseUser,
-  commercial: FaStore,
-  freelance: FaLaptopCode,
-  'open-source': FaOsi,
-};
-
-const priceKeys: Record<ServiceId, 'service_price_personal' | 'service_price_business' | 'service_price_freelance' | 'service_price_open'> = {
+const priceKeys: Record<
+  ServiceId,
+  'service_price_personal' | 'service_price_business' | 'service_price_freelance' | 'service_price_open'
+> = {
   consumer: 'service_price_personal',
   commercial: 'service_price_business',
   freelance: 'service_price_freelance',
   'open-source': 'service_price_open',
 };
 
-const iconTints: Record<ServiceId, string> = {
-  consumer: 'bg-brand-emerald/20 text-emerald-700',
-  commercial: 'bg-sky-100 text-sky-700',
-  freelance: 'bg-fuchsia-100 text-fuchsia-700',
-  'open-source': 'bg-amber-100 text-amber-700',
-};
-
-/** Redesigned services grid: one friendly card per service with price hint, highlights and CTA. */
+/**
+ * Services (v2, from generated concept A): a typographic index. Each service is
+ * one full-width hairline row — number, name, description, amber price, arrow —
+ * with the whole row as the link. No cards.
+ */
 export function Services() {
   const t = useTranslations('ServiceOfferingsSection');
   const tr = useTranslations('Redesign');
 
   return (
     <section id="services" className="scroll-mt-32" aria-labelledby="services-heading">
-      <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <SectionHeading
           eyebrow={tr('services_eyebrow')}
           title={<span id="services-heading">{tr.rich('services_title', { highlight })}</span>}
           subtitle={tr('services_subtitle')}
         />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {serviceOfferings.map((offering, index) => {
-            const Icon = serviceIcons[offering.id];
-            return (
-              <li key={offering.id} className="h-full">
-              <MotionDiv
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, ease: 'easeOut', delay: index * 0.08 }}
-                className="bg-card group flex h-full flex-col rounded-[1.75rem] border border-border p-6 shadow-sm transition-all hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-violet/10 sm:p-7">
-                <span className={cn('grid size-14 place-items-center rounded-2xl text-2xl', iconTints[offering.id])}>
-                  <Icon aria-hidden />
+        <ul className="mt-12 border-t border-border">
+          {serviceOfferings.map((offering, index) => (
+            <li key={offering.id}>
+            <MotionDiv
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, ease: 'easeOut', delay: index * 0.06 }}>
+              <Link
+                href={serviceHrefs[offering.id]}
+                className="group hover:bg-sun/10 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-1 border-b border-border px-2 py-6 transition-colors sm:grid-cols-[3.5rem_1fr_1.4fr_auto_2rem] sm:items-center sm:gap-x-6 sm:px-4 sm:py-7">
+                <span aria-hidden className="font-mono text-muted-foreground text-sm font-bold">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="font-display text-ink mt-5 text-2xl font-bold">{t(offering.title)}</h3>
-                <p className="text-sun-deep mt-1.5 text-sm font-bold">{tr(priceKeys[offering.id])}</p>
-                <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t(offering.description)}</p>
-                <ul className="text-ink/85 mt-4 flex flex-col gap-2 text-sm">
-                  {offering.features.slice(0, 4).map(feature => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <CheckIcon aria-hidden className="text-brand-emerald mt-0.5 size-4 shrink-0" />
-                      <span>{t(feature)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-6">
-                  <Link
-                    href={serviceHrefs[offering.id]}
-                    className="bg-brand-violet text-primary-foreground hover:bg-sun hover:text-ink group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors">
-                    {t('callToAction')}
-                    <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </MotionDiv>
-              </li>
-            );
-          })}
+                <span className="font-display text-ink group-hover:text-brand-violet text-2xl font-bold tracking-tight transition-colors sm:text-3xl">
+                  {t(offering.title)}
+                </span>
+                <span className="text-muted-foreground hidden max-w-md text-base leading-relaxed sm:block">
+                  {t(offering.description)}
+                </span>
+                <span className="text-sun-deep col-start-2 text-sm font-bold sm:col-start-auto sm:text-base">
+                  {tr(priceKeys[offering.id])}
+                </span>
+                <ArrowRightIcon
+                  aria-hidden
+                  className="text-ink size-6 justify-self-end transition-all group-hover:translate-x-1 group-hover:text-brand-violet"
+                />
+                <span className="text-muted-foreground col-span-3 mt-1 text-sm leading-relaxed sm:hidden">
+                  {t(offering.description)}
+                </span>
+              </Link>
+            </MotionDiv>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

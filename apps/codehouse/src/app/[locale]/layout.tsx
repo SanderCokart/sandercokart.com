@@ -5,7 +5,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { getLocale } from 'next-intl/server';
 
 import { Suspense } from 'react';
-import { DM_Sans, Fraunces, Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google';
 import localFont from 'next/font/local';
 
 import type { ReactNode } from 'react';
@@ -24,15 +24,22 @@ const LetsGoDigital = localFont({
   variable: '--font-digital',
 });
 
-const fontSans = DM_Sans({
+const fontSans = Inter({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-sans',
 });
 
-const fontDisplay = Fraunces({
+const fontDisplay = Space_Grotesk({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-fraunces',
-  weight: ['400', '600', '700'],
+  variable: '--font-space',
+  weight: ['400', '500', '700'],
+});
+
+const fontAccent = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-instrument',
+  weight: '400',
+  style: 'italic',
 });
 
 const fontMono = Geist_Mono({
@@ -82,6 +89,7 @@ const bodyClassName = cn(
   fontMono.variable,
   fontSans.variable,
   fontDisplay.variable,
+  fontAccent.variable,
   LetsGoDigital.variable,
   'font-sans antialiased',
   'flex min-h-dvh flex-col',

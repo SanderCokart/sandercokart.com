@@ -45,9 +45,9 @@ export const CommercialHeroSection: FC<ComponentProps<'section'>> = ({ className
           animate="show"
           className="flex flex-col items-center gap-6 text-center">
           <MotionDiv variants={heroItem}>
-            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
+            <h1 className="font-display text-ink mx-auto max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
               {t.rich('title', {
-                highlight: chunks => <span className="text-accent-ink">{chunks}</span>,
+                highlight: chunks => <span className="font-accent text-brand-violet font-normal italic">{chunks}</span>,
               })}
             </h1>
           </MotionDiv>

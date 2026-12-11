@@ -5,18 +5,18 @@ import { ConsumersTestimonialsSection } from './(sections)/consumers-testimonial
 import { ConsumersWhyChooseSection } from './(sections)/consumers-why-choose-section';
 
 /**
- * Redesigned personal-websites page: friendly hero, why-custom reasons + FAQ,
- * generous portfolio pricing (packages + estimator), and the quote form.
+ * Personal-websites page (v2): editorial hero, why-bespoke definition rows + FAQ,
+ * dotted-leader price menu with estimator, and the quote form. No cards.
  */
 export default function Page() {
   return (
     <main className="grow">
       <ConsumersHeroSection />
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-        <ConsumersWhyChooseSection className="mx-auto mt-16 max-w-5xl" />
-        <ConsumersPricingSection className="mx-auto mt-20 max-w-6xl" />
-        <ConsumersTestimonialsSection className="mx-auto mt-16 max-w-5xl" />
-        <AskForAQuote area="personal" className="mx-auto mt-16 mb-20 max-w-3xl" />
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <ConsumersWhyChooseSection className="mt-14" />
+        <ConsumersPricingSection className="mt-20" />
+        <ConsumersTestimonialsSection className="mt-16" />
+        <AskForAQuote area="personal" className="mt-8 mb-20 max-w-3xl px-0" />
       </div>
     </main>
   );
