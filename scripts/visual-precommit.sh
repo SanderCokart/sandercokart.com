@@ -33,4 +33,5 @@ if [[ ${#filters[@]} -eq 0 ]]; then
 fi
 
 echo "[visual] Running visual regression for: ${filters[*]#--filter=}"
-pnpm exec turbo run test:visual "${filters[@]}" --concurrency=1 --ui=stream --output-logs=errors-only
+# Also for the build: its prerendered pages would otherwise show live GitHub stars instead of the fixed placeholders.
+NEXT_PUBLIC_VISUAL_TEST=true pnpm exec turbo run test:visual "${filters[@]}" --concurrency=1 --ui=stream --output-logs=errors-only

@@ -43,8 +43,9 @@ export function ServiceChapter({ offering, index, previousAccent, preview }: Ser
       className={cn(
         styles.chapter,
         'relative scroll-mt-11 outline-none sm:scroll-mt-16',
-        'md:grid md:min-h-[calc(100dvh-(--spacing(16))-(--spacing(14)))] md:grid-rows-[auto_1fr]',
-        'lg:min-h-[calc(100dvh-(--spacing(16)))] lg:grid-rows-none lg:content-center lg:gap-8 lg:py-10',
+        // svh for the same reason as the intro: the height must not change while scrolling.
+        'md:grid md:min-h-[calc(100svh-(--spacing(16))-(--spacing(14)))] md:grid-rows-[auto_1fr]',
+        'lg:min-h-[calc(100svh-(--spacing(16)))] lg:grid-rows-none lg:content-center lg:gap-8 lg:py-10',
         // Short desktop screens (iPad landscape, 1280×800 laptops): tighten so a chapter still fits one screen.
         'lg:short:gap-5 lg:short:py-4',
         // Text and icons in the accent: a darker ink on light, where the L 0.7 fill sits near 2:1 against white.

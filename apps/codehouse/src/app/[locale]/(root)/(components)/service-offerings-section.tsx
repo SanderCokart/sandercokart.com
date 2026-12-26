@@ -44,8 +44,9 @@ export function ServiceOfferingsSection() {
           className={cn(
             '3xl:gap-8 flex flex-col items-center justify-center gap-5 px-6 py-8 text-center 2xl:gap-6',
             // Below lg the intro owns the visible fold: viewport minus the site header and the fixed bottom nav.
-            'min-h-[calc(100dvh-(--spacing(11))-(--spacing(14)))] sm:min-h-[calc(100dvh-(--spacing(16))-(--spacing(14)))]',
-            'lg:sticky lg:top-16 lg:h-[calc(100dvh-(--spacing(16)))] lg:min-h-0 lg:items-start lg:px-0 lg:py-0 lg:text-left',
+            // svh, not dvh: dvh grows when a phone hides its address bar, and the whole page would jump while scrolling.
+            'min-h-[calc(100svh-(--spacing(11))-(--spacing(14)))] sm:min-h-[calc(100svh-(--spacing(16))-(--spacing(14)))]',
+            'lg:sticky lg:top-16 lg:h-[calc(100svh-(--spacing(16)))] lg:min-h-0 lg:items-start lg:px-0 lg:py-0 lg:text-left',
           )}>
           <SegmentLogo glow label="Sander's CodeHouse" className="3xl:w-80 h-auto w-36 sm:w-40 2xl:w-60" />
           <p
