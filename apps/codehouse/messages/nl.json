@@ -425,7 +425,8 @@
     "ratelimit_title": "Limiet bereikt",
     "ratelimit_subtitle": "Je hebt de limiet van {limit} formulieren bereikt. Je kunt het over {minutes, plural, one {# minuut} other {# minuten}} opnieuw proberen.",
     "error_title": "Serverfout",
-    "error_subtitle": "Er is een probleem met de server. We zijn hiervan op de hoogte en werken aan een oplossing. Probeer het opnieuw over een paar minuten."
+    "error_subtitle": "Er is een probleem met de server. We zijn hiervan op de hoogte en werken aan een oplossing. Probeer het opnieuw over een paar minuten.",
+    "close_button": "Sluiten"
   },
   "zod": {
     "errors": {

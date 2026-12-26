@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { ComponentProps, FC } from 'react';
 
@@ -75,6 +75,15 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
   });
 
   const [lastResponse, setLastResponse] = useState<Response | null>(null);
+
+  const { reset } = form;
+
+  // Clear the form once it was sent, so nobody sends the same message twice.
+  useEffect(() => {
+    if (lastResponse?.status === 204) {
+      reset();
+    }
+  }, [lastResponse, reset]);
 
   const specsFieldArray = useFieldArray({
     control: form.control,

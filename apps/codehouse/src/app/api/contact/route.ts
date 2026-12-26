@@ -1,6 +1,6 @@
 import { renderTemplate } from '@repo/mail';
 
-import { contactPayloadSchema, fieldErrorsFromZod, toContactEmailProps } from '@/lib/contact-schema';
+import { contactPayloadSchema, contactSubject, fieldErrorsFromZod, toContactEmailProps } from '@/lib/contact-schema';
 import { mail } from '@/lib/mail';
 import { contactRateLimit } from '@/lib/rate-limit';
 import { tryCatch } from '@/lib/try-catch';
@@ -31,7 +31,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const { error } = await tryCatch(
     mail.send({
-      subject: 'New Contact Form Submission',
+      subject: contactSubject(parsed.data),
       html,
       text,
       ...(parsed.data.email ? { replyTo: parsed.data.email } : {}),

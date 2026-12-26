@@ -2,6 +2,7 @@
 
 import { processRateLimitResponse } from '@repo/toolbox/rate-limit';
 import { AlertDialog, AlertDialogContent } from '@repo/ui/components/shadcn/alert-dialog';
+import { Button } from '@repo/ui/components/shadcn/button';
 import { LucideAlertCircle, LucideCheckCircle2, LucideLoaderCircle, LucideXCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
@@ -15,7 +16,7 @@ const SUBMITTING_PHASE_MS = 1000;
 
 /**
  * How long the outcome UI stays visible after the submitting phase (easy to extend per status code).
- * Unknown status codes use `default`.
+ * Unknown status codes use `default`. A sent form (204) stays until the visitor closes it.
  */
 const OUTCOME_VISIBLE_MS = {
   429: 4000,
@@ -67,10 +68,15 @@ export function FormStatus<T extends FieldValues>({ form, lastResponse }: Props<
       }
     }, SUBMITTING_PHASE_MS);
 
-    const closeAfterMs = SUBMITTING_PHASE_MS + getOutcomeVisibleMs(httpStatus);
-    const closeTimer = setTimeout(() => {
-      setOpen(false);
-    }, closeAfterMs);
+    const closeTimer =
+      httpStatus === 204
+        ? undefined
+        : setTimeout(
+            () => {
+              setOpen(false);
+            },
+            SUBMITTING_PHASE_MS + getOutcomeVisibleMs(httpStatus),
+          );
 
     return () => {
       clearTimeout(revealTimer);
@@ -138,12 +144,16 @@ export function FormStatus<T extends FieldValues>({ form, lastResponse }: Props<
     }
   }
 
+  function closeWhenDone(nextOpen: boolean) {
+    if (status !== 'submitting') setOpen(nextOpen);
+  }
+
   function resetStatus(open: boolean) {
     if (!open) setStatus('submitting');
   }
 
   return (
-    <AlertDialog open={open} onOpenChangeComplete={resetStatus}>
+    <AlertDialog open={open} onOpenChange={closeWhenDone} onOpenChangeComplete={resetStatus}>
       <AlertDialogContent className="size-80">
         <div className="bg-red-blue flex flex-col gap-2">
           <div className="grid flex-1 place-items-center">
@@ -155,6 +165,11 @@ export function FormStatus<T extends FieldValues>({ form, lastResponse }: Props<
           <div className="grid flex-1 place-items-center">
             <p className="text-muted-foreground text-center text-sm text-balance">{getSubtitle()}</p>
           </div>
+          {status === 'submitted' ? (
+            <Button type="button" onClick={() => setOpen(false)}>
+              {tFormMessages('close_button')}
+            </Button>
+          ) : null}
         </div>
       </AlertDialogContent>
     </AlertDialog>

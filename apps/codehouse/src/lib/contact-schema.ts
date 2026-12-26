@@ -43,6 +43,15 @@ export function fieldErrorsFromZod(error: z.ZodError): Record<string, string[]> 
   return errors;
 }
 
+/** Subject of the email, and with it the title of the lead in Odoo: who it is from. */
+export function contactSubject(payload: ContactPayload): string {
+  const sender = [payload.name, payload.email, payload.phone]
+    .map(value => value?.replace(/\s+/g, ' ').trim())
+    .find(Boolean);
+
+  return `Website: ${sender ?? payload.area}`;
+}
+
 export function toContactEmailProps(payload: ContactPayload): ContactFormEmailProps {
   return {
     area: payload.area,

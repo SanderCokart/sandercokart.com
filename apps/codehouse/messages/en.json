@@ -425,7 +425,8 @@
     "ratelimit_title": "Limit reached",
     "ratelimit_subtitle": "You have reached the limit of {limit} forms. You can try again in {minutes, plural, one {# minute} other {# minutes}}.",
     "error_title": "Server error",
-    "error_subtitle": "There was a problem with the server. We're working to fix it, please try again in a few minutes."
+    "error_subtitle": "There was a problem with the server. We're working to fix it, please try again in a few minutes.",
+    "close_button": "Close"
   },
   "zod": {
     "errors": {
