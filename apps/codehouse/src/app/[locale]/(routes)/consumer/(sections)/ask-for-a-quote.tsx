@@ -8,7 +8,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@re
 import { Input } from '@repo/ui/components/shadcn/input';
 import { Textarea } from '@repo/ui/components/shadcn/textarea';
 import { cn } from '@repo/ui/lib/utils';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -39,6 +39,7 @@ type AskForAQuoteProps = ComponentProps<'section'> & {
 };
 
 export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props }) => {
+  const locale = useLocale();
   const t = useTranslations('AskForAQuote');
   const tZod = useTranslations('zod');
   const tForm = useTranslations('form');
@@ -113,6 +114,7 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
       name: formData.name?.trim() ? formData.name.trim() : null,
       website: formData.website?.trim() ? formData.website.trim() : null,
       specifications: specifications?.length ? specifications : null,
+      locale,
     };
 
     const response = await fetch('/api/contact', {

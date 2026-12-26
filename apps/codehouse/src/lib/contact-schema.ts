@@ -2,6 +2,11 @@ import { z } from 'zod';
 
 import type { ContactFormEmailProps } from '@repo/mail';
 
+import { locales } from '@/i18n/config';
+
+/** Sales handles website requests here. */
+const CRM_URL = 'https://odoo.sandercokart.com/odoo/crm';
+
 const optionalContactString = z.string().max(255).nullable().optional();
 
 export const contactPayloadSchema = z
@@ -13,6 +18,7 @@ export const contactPayloadSchema = z
     name: optionalContactString,
     website: z.url().max(2048).nullable().optional(),
     specifications: z.array(z.string().min(1).max(255)).nullable().optional(),
+    locale: z.enum(locales).nullable().optional(),
   })
   .superRefine((data, ctx) => {
     if (!data.email && !data.phone) {
@@ -61,5 +67,7 @@ export function toContactEmailProps(payload: ContactPayload): ContactFormEmailPr
     ...(payload.phone ? { phone: payload.phone } : {}),
     ...(payload.website ? { website: payload.website } : {}),
     ...(payload.specifications?.length ? { specifications: payload.specifications } : {}),
+    ...(payload.locale ? { locale: payload.locale } : {}),
+    crmUrl: CRM_URL,
   };
 }
