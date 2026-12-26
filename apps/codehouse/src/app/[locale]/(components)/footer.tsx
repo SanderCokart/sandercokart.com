@@ -95,8 +95,8 @@ async function Address() {
           <FaEnvelope />
           <Link
             className="hover:text-accent text-xs transition-colors sm:text-base"
-            href="mailto:sandercokart.business@gmail.com">
-            sandercokart.business@gmail.com
+            href="mailto:support@sandercokart.com">
+            support@sandercokart.com
           </Link>
         </div>
 
