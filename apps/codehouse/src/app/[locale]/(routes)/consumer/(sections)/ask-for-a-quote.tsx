@@ -6,7 +6,6 @@ import { Button } from '@repo/ui/components/shadcn/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/shadcn/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@repo/ui/components/shadcn/field';
 import { Input } from '@repo/ui/components/shadcn/input';
-import { Textarea } from '@repo/ui/components/shadcn/textarea';
 import { cn } from '@repo/ui/lib/utils';
 import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
@@ -15,10 +14,12 @@ import { z } from 'zod';
 import { useEffect, useState } from 'react';
 
 import type { ComponentProps, FC } from 'react';
+import type { MessageBlock } from '@/lib/message-blocks';
 
 import { SALES_EMAIL } from '@/lib/contact-emails';
 
 import { FormStatus } from './components/form-status';
+import { MessageEditor } from './components/message-editor';
 
 const formId = 'ask-for-a-quote-form';
 const sectionId = 'ask-for-a-quote';
@@ -54,6 +55,7 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
         tZod('errors.invalid', { name: tForm('contact') }),
       ),
     message: z.string().min(1, tZod('errors.required', { name: tForm('projectDescription') })),
+    messageBlocks: z.custom<MessageBlock[] | null>(),
     name: z.string().optional(),
     website: z
       .string()
@@ -69,6 +71,7 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
     defaultValues: {
       contact: '',
       message: '',
+      messageBlocks: null,
       name: '',
       website: '',
       specifications: [],
@@ -111,6 +114,7 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
       email: contactIsEmail ? contact : null,
       phone: contactIsEmail ? null : contact,
       message: formData.message,
+      messageBlocks: formData.messageBlocks,
       name: formData.name?.trim() ? formData.name.trim() : null,
       website: formData.website?.trim() ? formData.website.trim() : null,
       specifications: specifications?.length ? specifications : null,
@@ -134,6 +138,10 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
         if (!first) continue;
         if (key === 'email' || key === 'phone') {
           form.setError('contact', { type: 'server', message: first });
+          continue;
+        }
+        if (key.startsWith('messageBlocks')) {
+          form.setError('message', { type: 'server', message: first });
           continue;
         }
         if (key in form.getValues()) {
@@ -198,12 +206,24 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={`${formId}-message`}>{t('questions_projectDescription_label')}</FieldLabel>
-                    <Textarea
-                      {...field}
+                    <FieldLabel
+                      htmlFor={`${formId}-message`}
+                      id={`${formId}-message-label`}
+                      onClick={() => form.setFocus('message')}>
+                      {t('questions_projectDescription_label')}
+                    </FieldLabel>
+                    <MessageEditor
                       id={`${formId}-message`}
-                      aria-invalid={fieldState.invalid}
+                      inputRef={field.ref}
+                      invalid={fieldState.invalid}
+                      labelId={`${formId}-message-label`}
                       placeholder={t('questions_projectDescription_placeholder')}
+                      value={field.value}
+                      onBlur={field.onBlur}
+                      onChange={(text, blocks) => {
+                        form.setValue('messageBlocks', blocks);
+                        field.onChange(text);
+                      }}
                     />
                     {fieldState.invalid ? (
                       <FieldError errors={[fieldState.error]} />

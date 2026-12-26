@@ -632,5 +632,14 @@
   "OpenSourceMetadata": {
     "title": "Open Source Projecten",
     "description": "Publieke tools die ik open source bouw: een Zen Browser-extensie, een Cloudreve MCP-server, een shell-wachtwoordgenerator en envcrypt. Download de broncode, kies een versie en gebruik wat je helpt."
+  },
+  "MessageEditor": {
+    "toolbar": "Opmaak",
+    "bold": "Vet",
+    "italic": "Schuin",
+    "bulleted_list": "Lijst",
+    "numbered_list": "Genummerde lijst",
+    "expand": "Volledig scherm",
+    "collapse": "Klaar"
   }
 }

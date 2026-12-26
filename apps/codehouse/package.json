@@ -51,6 +51,7 @@
     "redis": "^6.3.0",
     "require-in-the-middle": "8.0.1",
     "sharp": "0.35.5",
+    "squire-rte": "^2.4.11",
     "tailwind-merge": "^3.7.0",
     "use-intl": "^4.13.6",
     "zod": "^4.6.6"

@@ -1,6 +1,14 @@
 import { Body, Button, Column, Container, Head, Heading, Html, Link, Row, Section, Tailwind, Text } from 'react-email';
 
+import { Fragment } from 'react';
+
 import type { ReactNode } from 'react';
+
+/** One line of the message. The website sends formatting as data, never as HTML. */
+export interface MessageBlock {
+  type: 'paragraph' | 'bullet' | 'number';
+  children: { text: string; bold?: boolean; italic?: boolean }[];
+}
 
 export interface ContactFormEmailProps {
   area: 'personal' | 'commercial' | 'freelance';
@@ -9,6 +17,8 @@ export interface ContactFormEmailProps {
   phone?: string;
   website?: string;
   message: string;
+  /** The same message with formatting. Without it, `message` is shown as typed. */
+  messageBlocks?: MessageBlock[];
   specifications?: string[];
   /** Language the visitor used on the site, so sales knows how to answer. */
   locale?: 'en' | 'nl';
@@ -36,6 +46,7 @@ export const ContactFormEmail = ({
   phone,
   website,
   message,
+  messageBlocks,
   specifications,
   locale,
   crmUrl,
@@ -69,9 +80,13 @@ export const ContactFormEmail = ({
 
             <Section className="px-8 pt-7">
               <SectionTitle>Wat zoekt deze klant?</SectionTitle>
-              <Text className="m-0 text-base leading-7 break-words whitespace-pre-wrap text-neutral-900">
-                {message}
-              </Text>
+              {messageBlocks?.length ? (
+                <Message blocks={messageBlocks} />
+              ) : (
+                <Text className="m-0 text-base leading-7 break-words whitespace-pre-wrap text-neutral-900">
+                  {message}
+                </Text>
+              )}
             </Section>
 
             {specifications?.length ? (
@@ -136,6 +151,46 @@ export const ContactFormEmail = ({
     </Html>
   );
 };
+
+function Message({ blocks }: { blocks: MessageBlock[] }) {
+  // Lines of the same kind belong together, so list items end up in one list.
+  const groups: MessageBlock[][] = [];
+  for (const block of blocks) {
+    const group = groups.at(-1);
+    if (group?.[0]?.type === block.type) group.push(block);
+    else groups.push([block]);
+  }
+
+  return groups.map((group, index) => {
+    if (group[0]?.type === 'paragraph') {
+      return group.map((block, line) => (
+        <Text key={`${index}-${line}`} className="m-0 min-h-3 text-base leading-7 break-words text-neutral-900">
+          {block.children.length ? <Spans block={block} /> : <>&nbsp;</>}
+        </Text>
+      ));
+    }
+
+    const List = group[0]?.type === 'number' ? 'ol' : 'ul';
+
+    return (
+      <List key={index} className="my-1 pl-6 text-base leading-7 text-neutral-900">
+        {group.map((block, line) => (
+          <li key={line} className="break-words">
+            <Spans block={block} />
+          </li>
+        ))}
+      </List>
+    );
+  });
+}
+
+function Spans({ block }: { block: MessageBlock }) {
+  return block.children.map(({ bold, italic, text }, index) => {
+    const content = italic ? <em>{text}</em> : text;
+
+    return bold ? <strong key={index}>{content}</strong> : <Fragment key={index}>{content}</Fragment>;
+  });
+}
 
 function SectionTitle({ children }: { children: string }) {
   return (

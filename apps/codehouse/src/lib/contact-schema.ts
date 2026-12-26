@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { ContactFormEmailProps } from '@repo/mail';
 
 import { locales } from '@/i18n/config';
+import { messageBlocksSchema } from '@/lib/message-blocks';
 
 /** Sales handles website requests here. */
 const CRM_URL = 'https://odoo.sandercokart.com/odoo/crm';
@@ -15,6 +16,7 @@ export const contactPayloadSchema = z
     email: z.email().max(255).nullable().optional(),
     phone: optionalContactString,
     message: z.string().min(1).max(10000),
+    messageBlocks: messageBlocksSchema.nullable().optional(),
     name: optionalContactString,
     website: z.url().max(2048).nullable().optional(),
     specifications: z.array(z.string().min(1).max(255)).nullable().optional(),
@@ -62,6 +64,7 @@ export function toContactEmailProps(payload: ContactPayload): ContactFormEmailPr
   return {
     area: payload.area,
     message: payload.message,
+    ...(payload.messageBlocks?.length ? { messageBlocks: payload.messageBlocks } : {}),
     ...(payload.name ? { name: payload.name } : {}),
     ...(payload.email ? { email: payload.email } : {}),
     ...(payload.phone ? { phone: payload.phone } : {}),

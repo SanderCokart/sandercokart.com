@@ -632,5 +632,14 @@
   "OpenSourceMetadata": {
     "title": "Open Source Projects",
     "description": "Public tools I build in the open: a Zen Browser extension, a Cloudreve MCP server, a shell password generator, and envcrypt. Download the source, pick a version, and use what helps."
+  },
+  "MessageEditor": {
+    "toolbar": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "bulleted_list": "Bulleted list",
+    "numbered_list": "Numbered list",
+    "expand": "Full screen",
+    "collapse": "Done"
   }
 }
