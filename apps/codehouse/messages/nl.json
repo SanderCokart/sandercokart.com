@@ -48,7 +48,8 @@
     "questions_timeline_placeholder": "Bijv., 2-3 maanden",
     "submit_button": "Vraag een Offerte aan",
     "title": "Vraag een Offerte aan",
-    "yes": "Ja"
+    "yes": "Ja",
+    "email_alternative": "Vul het formulier in, of mail ons op <email></email>."
   },
   "BespokeHeroSection": {
     "features_accessible_description": "Wij bouwen websites die <highlight>toegankelijk</highlight> zijn voor gebruikers met een beperking.",
@@ -150,7 +151,11 @@
   "Footer": {
     "Address_btw": "BTW",
     "Address_kvk": "KvK nummer",
-    "Copyright_message": "© Sander's CodeHouse {date} Alle rechten voorbehouden."
+    "Copyright_message": "© Sander's CodeHouse {date} Alle rechten voorbehouden.",
+    "Address_title": "Contact",
+    "Address_sales": "Nieuwe website of offerte",
+    "Address_support": "Vragen of hulp",
+    "Address_phone": "Telefoon"
   },
   "LocaleSwitcher": {
     "label": "Taal wijzigen"

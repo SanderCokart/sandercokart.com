@@ -16,6 +16,8 @@ import { useState } from 'react';
 
 import type { ComponentProps, FC } from 'react';
 
+import { SALES_EMAIL } from '@/lib/contact-emails';
+
 import { FormStatus } from './components/form-status';
 
 const formId = 'ask-for-a-quote-form';
@@ -142,6 +144,17 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">{t('form_title')}</CardTitle>
           <CardDescription className="text-balance">{t('form_description')}</CardDescription>
+          <CardDescription className="text-balance">
+            {t.rich('email_alternative', {
+              email: () => (
+                <a
+                  className="text-foreground hover:text-accent font-medium whitespace-nowrap underline underline-offset-4 transition-colors"
+                  href={`mailto:${SALES_EMAIL}`}>
+                  {SALES_EMAIL}
+                </a>
+              ),
+            })}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form id={formId} noValidate onSubmit={handleSubmit}>

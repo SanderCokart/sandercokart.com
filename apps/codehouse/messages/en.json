@@ -48,7 +48,8 @@
     "questions_timeline_placeholder": "E.g., 2-3 months",
     "submit_button": "Get a Quote",
     "title": "Ask for a Quote",
-    "yes": "Yes"
+    "yes": "Yes",
+    "email_alternative": "Fill in the form, or email us at <email></email>."
   },
   "BespokeHeroSection": {
     "features_accessible_description": "We build websites that are <highlight>accessible</highlight> to users with disabilities.",
@@ -150,7 +151,11 @@
   "Footer": {
     "Address_btw": "VAT",
     "Address_kvk": "KvK number",
-    "Copyright_message": "© Sander's CodeHouse {date} All rights reserved."
+    "Copyright_message": "© Sander's CodeHouse {date} All rights reserved.",
+    "Address_title": "Contact",
+    "Address_sales": "New website or quote",
+    "Address_support": "Questions or help",
+    "Address_phone": "Phone"
   },
   "LocaleSwitcher": {
     "label": "Change language"
