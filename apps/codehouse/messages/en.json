@@ -655,7 +655,7 @@
     "why_title": "What I use them for",
     "why_text": "To answer your question and, if you like, to make a quote. Privacy law allows this because you ask me to. I do not send you a newsletter and I do not sell your details.",
     "howlong_title": "How long I keep them",
-    "howlong_text": "If your request does not lead to work, I delete it three months after our last contact. It stays in my backups for 30 days at most after that. If you become a client, I keep what I need for the work. I keep invoices for seven years, because the Dutch tax office requires it.",
+    "howlong_text": "If your request does not lead to work, I delete it one year after our last contact. It stays in my backups for 30 days at most after that. If you become a client, I keep what I need for the work. I keep invoices for seven years, because the Dutch tax office requires it.",
     "where_title": "Where they are stored",
     "where_text": "On my own server at Hetzner in Germany: in my mailbox and in my customer system. The website itself does not keep your message. The backups are stored at Cloudflare in Europe.",
     "helpers_title": "Who helps me",
