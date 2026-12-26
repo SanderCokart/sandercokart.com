@@ -91,6 +91,11 @@ async function CompanyDetails() {
       <p className="text-primary-foreground/80" data-visual-mask="copyright-year">
         <CopyrightMessage />
       </p>
+      <p>
+        <Link className="hover:text-accent underline underline-offset-4 transition-colors" href="/privacy">
+          {t('privacy_link')}
+        </Link>
+      </p>
     </div>
   );
 }

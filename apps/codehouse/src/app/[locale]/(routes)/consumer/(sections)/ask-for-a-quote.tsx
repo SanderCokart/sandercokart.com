@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import type { ComponentProps, FC } from 'react';
 import type { MessageBlock } from '@/lib/message-blocks';
 
+import { Link } from '@/i18n/navigation';
 import { SALES_EMAIL } from '@/lib/contact-emails';
 
 import { FormStatus } from './components/form-status';
@@ -42,6 +43,7 @@ type AskForAQuoteProps = ComponentProps<'section'> & {
 export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props }) => {
   const locale = useLocale();
   const t = useTranslations('AskForAQuote');
+  const tPrivacy = useTranslations('PrivacyNote');
   const tZod = useTranslations('zod');
   const tForm = useTranslations('form');
 
@@ -328,6 +330,17 @@ export const AskForAQuote: FC<AskForAQuoteProps> = ({ area, className, ...props 
             <Button type="submit" size="lg" className="mt-6 w-full">
               {t('submit_button')}
             </Button>
+            <p className="text-muted-foreground mt-4 text-center text-sm text-balance">
+              {tPrivacy.rich('text', {
+                link: chunks => (
+                  <Link
+                    className="text-foreground hover:text-accent underline underline-offset-4 transition-colors"
+                    href="/privacy">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
           </form>
         </CardContent>
       </Card>

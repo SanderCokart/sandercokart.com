@@ -6,6 +6,7 @@
 import * as Sentry from '@sentry/nextjs';
 
 import { env } from '@/env';
+import { sentryDataCollection } from '@/lib/sentry-data-collection';
 
 Sentry.init({
   enabled: env.NEXT_PUBLIC_SENTRY_ENABLED,
@@ -13,6 +14,8 @@ Sentry.init({
   environment: env.NEXT_PUBLIC_ENV,
 
   dsn: env.NEXT_PUBLIC_SENTRY_DSN,
+
+  dataCollection: sentryDataCollection,
 
   // Adjust this value in production, or use tracesSampler for greater control
   tracesSampleRate: env.NEXT_PUBLIC_ENV === 'production' ? 0.25 : 1,

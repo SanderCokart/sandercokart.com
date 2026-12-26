@@ -155,7 +155,8 @@
     "Address_title": "Contact",
     "Address_sales": "New website or quote",
     "Address_support": "Questions or help",
-    "Address_phone": "Phone"
+    "Address_phone": "Phone",
+    "privacy_link": "Privacy statement"
   },
   "LocaleSwitcher": {
     "label": "Change language"
@@ -641,5 +642,32 @@
     "numbered_list": "Numbered list",
     "expand": "Full screen",
     "collapse": "Done"
+  },
+  "PrivacyPage": {
+    "title": "Privacy statement",
+    "description": "What Sander's Codehouse does with the details you send through the form or by email.",
+    "intro": "When you fill in the form or email me, I receive details about you. Here you can read what I do with them. In short: I only use them to help you.",
+    "updated": "Last updated on 26 December 2026",
+    "who_title": "Who I am",
+    "who_text": "Sander's Codehouse is the business of Sander Cokart in Emmen, the Netherlands, Chamber of Commerce number 89270738. Do you have a question about your details? Email <email></email> or call <phone></phone>.",
+    "what_title": "Which details I receive",
+    "what_text": "Only what you fill in or email yourself: your name, your email address or phone number and your message. And, if you like, your website and your wishes.",
+    "why_title": "What I use them for",
+    "why_text": "To answer your question and, if you like, to make a quote. Privacy law allows this because you ask me to. I do not send you a newsletter and I do not sell your details.",
+    "howlong_title": "How long I keep them",
+    "howlong_text": "If your request does not lead to work, I delete it three months after our last contact. It stays in my backups for 30 days at most after that. If you become a client, I keep what I need for the work. I keep invoices for seven years, because the Dutch tax office requires it.",
+    "where_title": "Where they are stored",
+    "where_text": "On my own server at Hetzner in Germany: in my mailbox and in my customer system. The website itself does not keep your message. The backups are stored at Cloudflare in Europe.",
+    "helpers_title": "Who helps me",
+    "helpers_text": "Hetzner provides the server. Cloudflare protects the website and therefore sees your IP address. Sentry tells me about errors on the website, without your name, message or IP address. Cloudflare and Sentry are American companies.",
+    "ai_title": "AI does not read your message",
+    "ai_text": "I use AI as a tool for building and for technical work on the server. I never let it read your messages. When something breaks, a piece may appear by accident. I keep that as small as possible.",
+    "cookies_title": "Cookies",
+    "cookies_text": "There is one cookie: it remembers your language until you close your browser. If you choose light or dark yourself, your browser remembers that too. There are no ads, statistics or trackers. To prevent spam, the server remembers your IP address for one hour when you send the form.",
+    "rights_title": "What you can ask of me",
+    "rights_text": "You may see your details, have them corrected or deleted, or receive a copy. You may also object. Email <email></email> and you will hear from me within a month. If we cannot solve it together, you can file a complaint with the <authority>Dutch Data Protection Authority</authority>."
+  },
+  "PrivacyNote": {
+    "text": "I only use your details to answer you. Read the <link>privacy statement</link>."
   }
 }

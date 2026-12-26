@@ -7,6 +7,7 @@ const routes = [
   { name: 'freelance', path: '/freelance' },
   { name: 'consumer', path: '/consumer' },
   { name: 'open-source', path: '/open-source' },
+  { name: 'privacy', path: '/privacy' },
 ] as const;
 
 for (const locale of locales) {
